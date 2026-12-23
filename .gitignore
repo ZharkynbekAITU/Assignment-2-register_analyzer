@@ -1,0 +1,48 @@
+# .gitignore for an assembly (ASM) project
+# Keep only source code (.asm, .s, .inc), docs and build scripts in Git.
+# Everything below is generated when you build, so it can always be recreated.
+
+# --- Object files (assembler output, before linking) ---
+*.o
+*.obj
+
+# --- Executables and binaries (linker output) ---
+*.exe
+*.out
+*.bin
+*.com
+*.elf
+a.out
+
+# --- Libraries ---
+*.a
+*.lib
+*.dll
+*.so
+
+# --- Listing, map and debug files ---
+*.lst
+*.map
+*.pdb
+*.ilk
+*.dbg
+*.sym
+
+# --- Build folders ---
+build/
+bin/
+obj/
+Debug/
+Release/
+
+# --- Editor / IDE settings ---
+.vscode/
+.idea/
+.vs/
+*.swp
+*~
+
+# --- Operating system junk ---
+Thumbs.db
+desktop.ini
+.DS_Store
