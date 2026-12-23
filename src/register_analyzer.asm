@@ -37,14 +37,14 @@ main:
     mov rbp, rsp                  ; for correct debugging in SASM
     push rbx                      ; save the caller's RBX (RSP decreases by 8)
 
-    ;======== 1A, TASK 1: REGISTER ASSIGNMENT ========
+    ;========REGISTER ASSIGNMENT ========
     mov rax, [value_a]            ; RAX = 0x64 (100)
     mov rbx, [value_b]            ; RBX = 0xFA (250)
     mov rcx, [value_c]            ; RCX = 0x1F4 (500)
     mov al, [byte_data]           ; AL = 0x3A, so RAX changes from 0x64 to 0x3A
     mov dx, [word_data]           ; DX = 0x1234, the rest of RDX is unchanged
 
-    ;======== 1A, TASK 2: REGISTER RELATIONSHIPS ========
+    ;========REGISTER RELATIONSHIPS ========
     ; ---- RAX, EAX, AX, AH, AL (the experiment) ----
     mov rax, 0x123456789ABCDEF0   ; step 1
     ; step 2: EAX=9ABCDEF0 AX=DEF0 AH=DE AL=F0
@@ -81,16 +81,16 @@ main:
     mov rcx, 100                  ; immediate: RCX = 0x64
     mov rdx, 0x1234               ; immediate: RDX = 0x1234
 
-    ;======== 2B, TASK 1: DIRECT MEMORY ADDRESSING ========
+    ;========DIRECT MEMORY ADDRESSING ========
     mov rax, [numbers]            ; RAX = numbers[0] = 10
     mov [direct_value], rax
 
-    ;======== 2B, TASK 2: REGISTER INDIRECT ADDRESSING ========
+    ;========REGISTER INDIRECT ADDRESSING ========
     lea rbx, [numbers]            ; RBX = the ADDRESS of the array, not its value
     mov rax, [rbx]                ; RAX = numbers[0] = 10
     mov [indirect_value], rax
 
-    ;======== 2B, TASK 3: BASED-INDEXED ADDRESSING ========
+    ;========BASED-INDEXED ADDRESSING ========
     ; address = base + index*8, because each element is 8 bytes
     mov rcx, 2
     mov rax, [rbx + rcx*8]        ; RAX = numbers[2] = 30
@@ -99,7 +99,7 @@ main:
     mov rax, [rbx + rcx*8]        ; RAX = numbers[3] = 40
     mov [indexed_fourth], rax
 
-    ;======== 2B, TASK 4: DISPLACEMENT AND INDEXED ADDRESSING ========
+    ;========DISPLACEMENT AND INDEXED ADDRESSING ========
     ; address = base + index*scale + displacement
     mov rax, [rbx + 8]            ; offset 8: numbers[1] = 20
     mov [disp_second], rax
@@ -110,7 +110,7 @@ main:
     mov rax, [rbx + rcx*8 + 8]    ; offset 3*8 + 8 = 32: numbers[4] = 50
     mov [disp_fifth], rax
 
-    ;======== 3: PROCESSOR FLAGS ========
+    ;========PROCESSOR FLAGS ========
     ; Put a breakpoint on the line AFTER each SUB/ADD to read the flags.
     ; ---- 3A: Zero Flag ----
     mov rax, 25
@@ -124,7 +124,7 @@ main:
     mov al, 127
     add al, 1                     ; AL = 0x80     ZF=0 CF=0 SF=1 OF=1
 
-    ;======== 4: BITWISE OPERATIONS ========
+    ;========BITWISE OPERATIONS ========
     ; ---- 4A: AND keeps a bit only if it is 1 in both operands ----
     mov al, [bit_a]
     and al, [bit_b]               ; AL = 0x0C 
