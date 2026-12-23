@@ -180,5 +180,21 @@ Bitwise operations work on each bit separately. Bit 0 is the rightmost one.
 #### BITWISE: <img width="1522" height="803" alt="bitwise-memory" src="https://github.com/user-attachments/assets/5a500d4f-9b29-48c4-8caf-82dfce71ff9e" />
 #### AND: <img width="1546" height="816" alt="and" src="https://github.com/user-attachments/assets/ad9897a3-6266-4c63-af3b-f77fe134eb01" />
 
+## F. Instructions to Compile and Run
 
+- **Environment:** Windows with SASM (NASM, GCC and GDB are included).
+- **Source file:** `src/register_analyzer.asm`
+
+1. Open SASM. In the build settings, choose **NASM** and **x64** mode.
+2. Open `src/register_analyzer.asm`.
+3. Build and run the program. It should finish without errors and print nothing.
+4. To see the results, set a breakpoint on the line **after** the instruction you want to check.
+5. Start debugging, then open the registers and memory windows from the Debug menu.
+6. Step through the program one line at a time.
+
+## G. Reflection
+
+Before this assignment, I thought it was not possible to change only part of a register. Now I know that it is possible by using its smaller parts, such as AL, AH, AX and EAX. I was surprised by how operations like XOR act on registers, because they work on each bit separately. The difference between mov with brackets and lea is that mov reads the value stored in memory, but lea only gets its address. For example, mov rax, [numbers] put 10 in RAX, but lea rbx, [numbers] put the address of the array in RBX.
+Flags are important because a program can use them to make decisions.For instance, if two numbers are subtracted and ZF is 1, the program knows that they are equal. Additionaly, Bitwise operations can be useful for storing and changing several on/off settings in one byte.
+Finally, the hardest part for me was understanding the concept of RIP. After researching some information, I understood that RIP holds the address of the next instruction. When and instruction runs, RIP moves forward by the size of that instruction, so the CPU always knows what to run next.
 
